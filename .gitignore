@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.env
+
+# Persistent data and backups
+/data/
+/db/
+/config/
+/files/
+/logs/
+/plugins/
+/backups/
+.installer-backups/
+
+# Generated runtime stack
+.installer.lock
+backup.sh
+restore.sh
+Dockerfile
+docker-compose.yml
+Caddyfile
+nginx.conf
+httpd-glpi.conf
+supervisord.conf
+entrypoint.sh
+cloudflared-updater.sh
+db-init/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
