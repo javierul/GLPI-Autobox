@@ -4,8 +4,8 @@
 
 1. Sitúa `autoinstaller.sh` en un directorio persistente dedicado a esta instancia.
 2. Ejecuta `sudo ./autoinstaller.sh`.
-3. Completa `.env` en `nano`, guarda y ciérralo.
-4. Espera al build y las comprobaciones de salud.
+3. El script abrirá una plantilla de un .env con nano. Completa con tus parametros el `.env` en `nano`, guarda y ciérralo.
+4. Espera al build y las comprobaciones de salud. Suele tardar del orden de 10 a 15 minutos.
 5. En Cloudflare Zero Trust, configura el hostname público del túnel para que apunte al destino local que indica el instalador.
 
 ## Variables principales de `.env`
