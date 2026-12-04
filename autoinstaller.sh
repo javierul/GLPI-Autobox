@@ -1705,7 +1705,7 @@ http://:8080 {
 
         php_fastcgi unix//run/php/php-fpm.sock {
                 env HTTPS on
-                env REMOTE_ADDR 127.0.0.1
+                env REMOTE_ADDR {client_ip}
                 env HTTP_X_FORWARDED_FOR {client_ip}
         }
         file_server
@@ -1720,6 +1720,10 @@ write_if_changed "$BASE_DIR/nginx.conf" 0644 <<'__NGINX__'
 server {
     listen 127.0.0.1:8080;
     server_name _;
+    set_real_ip_from 127.0.0.1;
+    set_real_ip_from ::1;
+    real_ip_header CF-Connecting-IP;
+    real_ip_recursive on;
     root /var/www/glpi/public;
     index index.php;
 
@@ -1750,7 +1754,7 @@ server {
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         fastcgi_param PATH_INFO $fastcgi_path_info;
         fastcgi_param HTTPS on;
-        fastcgi_param REMOTE_ADDR 127.0.0.1;
+        fastcgi_param REMOTE_ADDR $remote_addr;
         fastcgi_param HTTP_X_FORWARDED_FOR $http_cf_connecting_ip;
         internal;
     }
